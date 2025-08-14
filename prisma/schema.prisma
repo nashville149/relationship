@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Reflection {
+  id         Int      @id @default(autoincrement())
+  user       String
+  sessionId  String
+  conflict   String
+  thoughts   String
+  resolution String?   // Optional resolution
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Cooldown {
+  id         Int      @id @default(autoincrement())
+  user       String
+  sessionId  String
+  idea       String
+  duration   Int       // in minutes
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Event {
+  id        Int      @id @default(autoincrement())
+  title     String
+  type      String   @default("general") // e.g., "reminder", "talk", etc.
+  user      String
+  sessionId String?  // Optional: link to a session
+  date      DateTime
+  reminder  DateTime? // Optional reminder time
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
